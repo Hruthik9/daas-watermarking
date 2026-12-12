@@ -1,0 +1,2586 @@
+{
+ "config": {
+  "IMG": 128,
+  "BITS": 32,
+  "BATCH": 32,
+  "EPOCHS": 40,
+  "LR": 0.001,
+  "TARGET_PSNR": 33.0,
+  "CURRICULUM_FRAC": 0.5,
+  "N_EVAL": 2000,
+  "RUN_ADAPTIVE": true,
+  "RUN_COCO": true,
+  "N_COCO": 1000,
+  "RUN_CAPACITY": true,
+  "CAPACITY_EPOCHS": 20,
+  "AE_EPOCHS": 6,
+  "RUN_SD": true,
+  "N_SD": 48,
+  "SEED": 0
+ },
+ "main": {
+  "DCT-QIM (classical)": {
+   "psnr": 32.917255615234374,
+   "ssim": 0.8859614715576172,
+   "attacks": {
+    "Identity": {
+     "bit_acc": 1.0,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "JPEG-90": {
+     "bit_acc": 0.99340625,
+     "detect": 0.985,
+     "fp": 0.0,
+     "recall": 0.985,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9924433249365278,
+     "accuracy": 0.9925
+    },
+    "JPEG-70": {
+     "bit_acc": 0.9900625,
+     "detect": 0.977,
+     "fp": 0.0,
+     "recall": 0.977,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9883662114309619,
+     "accuracy": 0.9885
+    },
+    "JPEG-50": {
+     "bit_acc": 0.994546875,
+     "detect": 0.987,
+     "fp": 0.0,
+     "recall": 0.987,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9934574735777586,
+     "accuracy": 0.9935
+    },
+    "JPEG-30": {
+     "bit_acc": 0.983328125,
+     "detect": 0.9645,
+     "fp": 0.0,
+     "recall": 0.9645,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9819292440819638,
+     "accuracy": 0.98225
+    },
+    "Noise s=0.04": {
+     "bit_acc": 0.989609375,
+     "detect": 0.9765,
+     "fp": 0.0,
+     "recall": 0.9765,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9881102959772384,
+     "accuracy": 0.98825
+    },
+    "Noise s=0.08": {
+     "bit_acc": 0.9865,
+     "detect": 0.9715,
+     "fp": 0.0,
+     "recall": 0.9715,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9855440020284121,
+     "accuracy": 0.98575
+    },
+    "Blur s=1": {
+     "bit_acc": 0.5018125,
+     "detect": 0.0,
+     "fp": 0.0,
+     "recall": 0.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.0,
+     "accuracy": 0.5
+    },
+    "Blur s=2": {
+     "bit_acc": 0.5018125,
+     "detect": 0.0,
+     "fp": 0.0,
+     "recall": 0.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.0,
+     "accuracy": 0.5
+    },
+    "Resize 0.75": {
+     "bit_acc": 0.50784375,
+     "detect": 0.0,
+     "fp": 0.0,
+     "recall": 0.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.0,
+     "accuracy": 0.5
+    },
+    "Resize 0.5": {
+     "bit_acc": 0.5018125,
+     "detect": 0.0,
+     "fp": 0.0,
+     "recall": 0.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.0,
+     "accuracy": 0.5
+    },
+    "Crop 70%": {
+     "bit_acc": 0.50178125,
+     "detect": 0.0,
+     "fp": 0.0,
+     "recall": 0.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.0,
+     "accuracy": 0.5
+    },
+    "Crop 50%": {
+     "bit_acc": 0.501828125,
+     "detect": 0.0,
+     "fp": 0.0,
+     "recall": 0.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.0,
+     "accuracy": 0.5
+    },
+    "Dropout 30%": {
+     "bit_acc": 0.9865,
+     "detect": 0.971,
+     "fp": 0.0,
+     "recall": 0.971,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9852866565190332,
+     "accuracy": 0.9855
+    },
+    "Bright x1.3": {
+     "bit_acc": 0.973234375,
+     "detect": 0.942,
+     "fp": 0.0,
+     "recall": 0.942,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.970133882594763,
+     "accuracy": 0.971
+    },
+    "Contrast x0.7": {
+     "bit_acc": 0.985453125,
+     "detect": 0.969,
+     "fp": 0.0,
+     "recall": 0.969,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9842559674956911,
+     "accuracy": 0.9845
+    },
+    "Combined": {
+     "bit_acc": 0.587890625,
+     "detect": 0.003,
+     "fp": 0.0,
+     "recall": 0.003,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.005982053838478583,
+     "accuracy": 0.5015
+    }
+   },
+   "threshold": 27,
+   "fpr_clean": 0.0005
+  },
+  "Deep, no noise": {
+   "psnr": 33.23853759765625,
+   "ssim": 0.9679192008972168,
+   "attacks": {
+    "Identity": {
+     "bit_acc": 1.0,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "JPEG-90": {
+     "bit_acc": 0.999171875,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "JPEG-70": {
+     "bit_acc": 0.936203125,
+     "detect": 0.9655,
+     "fp": 2.0,
+     "recall": 0.9655,
+     "fpr": 0.001,
+     "precision": 0.9989653388515262,
+     "f1": 0.9819476226793883,
+     "accuracy": 0.98225
+    },
+    "JPEG-50": {
+     "bit_acc": 0.833984375,
+     "detect": 0.554,
+     "fp": 1.0,
+     "recall": 0.554,
+     "fpr": 0.0005,
+     "precision": 0.9990982867448152,
+     "f1": 0.7127693792211558,
+     "accuracy": 0.77675
+    },
+    "JPEG-30": {
+     "bit_acc": 0.71015625,
+     "detect": 0.0775,
+     "fp": 0.0,
+     "recall": 0.0775,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.14385150812051614,
+     "accuracy": 0.53875
+    },
+    "Noise s=0.04": {
+     "bit_acc": 0.9996875,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Noise s=0.08": {
+     "bit_acc": 0.93459375,
+     "detect": 0.9595,
+     "fp": 0.0,
+     "recall": 0.9595,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9793314621071807,
+     "accuracy": 0.97975
+    },
+    "Blur s=1": {
+     "bit_acc": 1.0,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Blur s=2": {
+     "bit_acc": 0.996484375,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Resize 0.75": {
+     "bit_acc": 1.0,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Resize 0.5": {
+     "bit_acc": 1.0,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Crop 70%": {
+     "bit_acc": 0.6780625,
+     "detect": 0.067,
+     "fp": 0.0,
+     "recall": 0.067,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.12558575445161613,
+     "accuracy": 0.5335
+    },
+    "Crop 50%": {
+     "bit_acc": 0.64434375,
+     "detect": 0.0475,
+     "fp": 2.0,
+     "recall": 0.0475,
+     "fpr": 0.001,
+     "precision": 0.979381443298969,
+     "f1": 0.09060562708622555,
+     "accuracy": 0.52325
+    },
+    "Dropout 30%": {
+     "bit_acc": 0.991359375,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Bright x1.3": {
+     "bit_acc": 0.983703125,
+     "detect": 0.966,
+     "fp": 0.0,
+     "recall": 0.966,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9827060020340881,
+     "accuracy": 0.983
+    },
+    "Contrast x0.7": {
+     "bit_acc": 0.9999375,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Combined": {
+     "bit_acc": 0.905953125,
+     "detect": 0.901,
+     "fp": 1.0,
+     "recall": 0.901,
+     "fpr": 0.0005,
+     "precision": 0.9994453688297282,
+     "f1": 0.9476728898233245,
+     "accuracy": 0.95025
+    }
+   },
+   "threshold": 27,
+   "fpr_clean": 0.0005
+  },
+  "Deep, fixed": {
+   "psnr": 33.230587768554685,
+   "ssim": 0.9692425880432128,
+   "attacks": {
+    "Identity": {
+     "bit_acc": 1.0,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "JPEG-90": {
+     "bit_acc": 0.999984375,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "JPEG-70": {
+     "bit_acc": 0.9998125,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "JPEG-50": {
+     "bit_acc": 0.99496875,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "JPEG-30": {
+     "bit_acc": 0.942484375,
+     "detect": 0.9815,
+     "fp": 1.0,
+     "recall": 0.9815,
+     "fpr": 0.0005,
+     "precision": 0.9994908350305499,
+     "f1": 0.9904137235111045,
+     "accuracy": 0.9905
+    },
+    "Noise s=0.04": {
+     "bit_acc": 0.999984375,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Noise s=0.08": {
+     "bit_acc": 0.996125,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Blur s=1": {
+     "bit_acc": 0.999984375,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Blur s=2": {
+     "bit_acc": 0.9999375,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Resize 0.75": {
+     "bit_acc": 1.0,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Resize 0.5": {
+     "bit_acc": 0.999984375,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Crop 70%": {
+     "bit_acc": 0.989546875,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Crop 50%": {
+     "bit_acc": 0.896484375,
+     "detect": 0.8645,
+     "fp": 0.0,
+     "recall": 0.8645,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9273263609541822,
+     "accuracy": 0.93225
+    },
+    "Dropout 30%": {
+     "bit_acc": 0.997625,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Bright x1.3": {
+     "bit_acc": 0.99721875,
+     "detect": 0.9955,
+     "fp": 0.0,
+     "recall": 0.9955,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9977449260831883,
+     "accuracy": 0.99775
+    },
+    "Contrast x0.7": {
+     "bit_acc": 0.999953125,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Combined": {
+     "bit_acc": 0.999125,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    }
+   },
+   "threshold": 27,
+   "fpr_clean": 0.0
+  },
+  "Deep, linear ramp": {
+   "psnr": 33.26152600097656,
+   "ssim": 0.9680280799865723,
+   "attacks": {
+    "Identity": {
+     "bit_acc": 1.0,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "JPEG-90": {
+     "bit_acc": 1.0,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "JPEG-70": {
+     "bit_acc": 0.999484375,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "JPEG-50": {
+     "bit_acc": 0.991421875,
+     "detect": 1.0,
+     "fp": 1.0,
+     "recall": 1.0,
+     "fpr": 0.0005,
+     "precision": 0.9995002498750625,
+     "f1": 0.9997500624838789,
+     "accuracy": 0.99975
+    },
+    "JPEG-30": {
+     "bit_acc": 0.92615625,
+     "detect": 0.9465,
+     "fp": 0.0,
+     "recall": 0.9465,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9725147700996802,
+     "accuracy": 0.97325
+    },
+    "Noise s=0.04": {
+     "bit_acc": 1.0,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Noise s=0.08": {
+     "bit_acc": 0.994984375,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Blur s=1": {
+     "bit_acc": 1.0,
+     "detect": 1.0,
+     "fp": 1.0,
+     "recall": 1.0,
+     "fpr": 0.0005,
+     "precision": 0.9995002498750625,
+     "f1": 0.9997500624838789,
+     "accuracy": 0.99975
+    },
+    "Blur s=2": {
+     "bit_acc": 1.0,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Resize 0.75": {
+     "bit_acc": 1.0,
+     "detect": 1.0,
+     "fp": 1.0,
+     "recall": 1.0,
+     "fpr": 0.0005,
+     "precision": 0.9995002498750625,
+     "f1": 0.9997500624838789,
+     "accuracy": 0.99975
+    },
+    "Resize 0.5": {
+     "bit_acc": 1.0,
+     "detect": 1.0,
+     "fp": 1.0,
+     "recall": 1.0,
+     "fpr": 0.0005,
+     "precision": 0.9995002498750625,
+     "f1": 0.9997500624838789,
+     "accuracy": 0.99975
+    },
+    "Crop 70%": {
+     "bit_acc": 0.987296875,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Crop 50%": {
+     "bit_acc": 0.90771875,
+     "detect": 0.914,
+     "fp": 1.0,
+     "recall": 0.914,
+     "fpr": 0.0005,
+     "precision": 0.9994532531437944,
+     "f1": 0.954818490466986,
+     "accuracy": 0.95675
+    },
+    "Dropout 30%": {
+     "bit_acc": 0.998578125,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Bright x1.3": {
+     "bit_acc": 0.99734375,
+     "detect": 0.997,
+     "fp": 0.0,
+     "recall": 0.997,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9984977466194299,
+     "accuracy": 0.9985
+    },
+    "Contrast x0.7": {
+     "bit_acc": 0.999984375,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Combined": {
+     "bit_acc": 0.998390625,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    }
+   },
+   "threshold": 27,
+   "fpr_clean": 0.0
+  },
+  "Deep, DAAS (ours)": {
+   "psnr": 33.10287963867187,
+   "ssim": 0.9683576278686523,
+   "attacks": {
+    "Identity": {
+     "bit_acc": 1.0,
+     "detect": 1.0,
+     "fp": 1.0,
+     "recall": 1.0,
+     "fpr": 0.0005,
+     "precision": 0.9995002498750625,
+     "f1": 0.9997500624838789,
+     "accuracy": 0.99975
+    },
+    "JPEG-90": {
+     "bit_acc": 1.0,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "JPEG-70": {
+     "bit_acc": 0.999609375,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "JPEG-50": {
+     "bit_acc": 0.9944375,
+     "detect": 1.0,
+     "fp": 1.0,
+     "recall": 1.0,
+     "fpr": 0.0005,
+     "precision": 0.9995002498750625,
+     "f1": 0.9997500624838789,
+     "accuracy": 0.99975
+    },
+    "JPEG-30": {
+     "bit_acc": 0.946046875,
+     "detect": 0.988,
+     "fp": 0.0,
+     "recall": 0.988,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.993963782695677,
+     "accuracy": 0.994
+    },
+    "Noise s=0.04": {
+     "bit_acc": 0.999953125,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Noise s=0.08": {
+     "bit_acc": 0.991859375,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Blur s=1": {
+     "bit_acc": 1.0,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Blur s=2": {
+     "bit_acc": 0.999953125,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Resize 0.75": {
+     "bit_acc": 1.0,
+     "detect": 1.0,
+     "fp": 1.0,
+     "recall": 1.0,
+     "fpr": 0.0005,
+     "precision": 0.9995002498750625,
+     "f1": 0.9997500624838789,
+     "accuracy": 0.99975
+    },
+    "Resize 0.5": {
+     "bit_acc": 1.0,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Crop 70%": {
+     "bit_acc": 0.99615625,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Crop 50%": {
+     "bit_acc": 0.9426875,
+     "detect": 0.985,
+     "fp": 0.0,
+     "recall": 0.985,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9924433249365278,
+     "accuracy": 0.9925
+    },
+    "Dropout 30%": {
+     "bit_acc": 0.996390625,
+     "detect": 1.0,
+     "fp": 1.0,
+     "recall": 1.0,
+     "fpr": 0.0005,
+     "precision": 0.9995002498750625,
+     "f1": 0.9997500624838789,
+     "accuracy": 0.99975
+    },
+    "Bright x1.3": {
+     "bit_acc": 0.9965625,
+     "detect": 0.9945,
+     "fp": 0.0,
+     "recall": 0.9945,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9972424166452759,
+     "accuracy": 0.99725
+    },
+    "Contrast x0.7": {
+     "bit_acc": 0.999953125,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    },
+    "Combined": {
+     "bit_acc": 0.998515625,
+     "detect": 1.0,
+     "fp": 0.0,
+     "recall": 1.0,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.9999999999995,
+     "accuracy": 1.0
+    }
+   },
+   "threshold": 27,
+   "fpr_clean": 0.0005
+  }
+ },
+ "strength": {
+  "fixed": [
+   {
+    "alpha": 0.5,
+    "psnr": 39.20366674804688,
+    "ssim": 0.9901057510375977,
+    "Identity": 0.943453125,
+    "JPEG-50": 0.750640625,
+    "JPEG-30": 0.6456875,
+    "Blur s=2": 0.88115625,
+    "Combined": 0.805671875
+   },
+   {
+    "alpha": 0.75,
+    "psnr": 35.71349072265625,
+    "ssim": 0.9807460250854492,
+    "Identity": 0.99959375,
+    "JPEG-50": 0.93721875,
+    "JPEG-30": 0.822109375,
+    "Blur s=2": 0.992,
+    "Combined": 0.967453125
+   },
+   {
+    "alpha": 1.0,
+    "psnr": 33.230587768554685,
+    "ssim": 0.9692425880432128,
+    "Identity": 1.0,
+    "JPEG-50": 0.99496875,
+    "JPEG-30": 0.942484375,
+    "Blur s=2": 0.9999375,
+    "Combined": 0.999109375
+   },
+   {
+    "alpha": 1.25,
+    "psnr": 31.30363220214844,
+    "ssim": 0.9560787162780762,
+    "Identity": 1.0,
+    "JPEG-50": 0.99828125,
+    "JPEG-30": 0.98065625,
+    "Blur s=2": 0.999953125,
+    "Combined": 0.999609375
+   },
+   {
+    "alpha": 1.5,
+    "psnr": 29.729843627929686,
+    "ssim": 0.9416758422851562,
+    "Identity": 0.9998125,
+    "JPEG-50": 0.997140625,
+    "JPEG-30": 0.986046875,
+    "Blur s=2": 0.999859375,
+    "Combined": 0.99903125
+   },
+   {
+    "alpha": 2.0,
+    "psnr": 27.250865600585936,
+    "ssim": 0.9104699592590332,
+    "Identity": 0.993484375,
+    "JPEG-50": 0.988,
+    "JPEG-30": 0.977375,
+    "Blur s=2": 0.9958125,
+    "Combined": 0.991859375
+   }
+  ],
+  "curriculum": [
+   {
+    "alpha": 0.5,
+    "psnr": 39.233984375,
+    "ssim": 0.989710578918457,
+    "Identity": 0.958484375,
+    "JPEG-50": 0.7469375,
+    "JPEG-30": 0.6348125,
+    "Blur s=2": 0.9083125,
+    "Combined": 0.817265625
+   },
+   {
+    "alpha": 0.75,
+    "psnr": 35.744598266601564,
+    "ssim": 0.9799880981445312,
+    "Identity": 0.999796875,
+    "JPEG-50": 0.931421875,
+    "JPEG-30": 0.800359375,
+    "Blur s=2": 0.99428125,
+    "Combined": 0.969796875
+   },
+   {
+    "alpha": 1.0,
+    "psnr": 33.26152600097656,
+    "ssim": 0.9680280799865723,
+    "Identity": 1.0,
+    "JPEG-50": 0.991421875,
+    "JPEG-30": 0.92615625,
+    "Blur s=2": 1.0,
+    "Combined": 0.998609375
+   },
+   {
+    "alpha": 1.25,
+    "psnr": 31.334368774414063,
+    "ssim": 0.9543630447387695,
+    "Identity": 1.0,
+    "JPEG-50": 0.995828125,
+    "JPEG-30": 0.969375,
+    "Blur s=2": 0.999953125,
+    "Combined": 0.998421875
+   },
+   {
+    "alpha": 1.5,
+    "psnr": 29.76021240234375,
+    "ssim": 0.9394317359924317,
+    "Identity": 0.998953125,
+    "JPEG-50": 0.992515625,
+    "JPEG-30": 0.978296875,
+    "Blur s=2": 0.998875,
+    "Combined": 0.996296875
+   },
+   {
+    "alpha": 2.0,
+    "psnr": 27.280424682617188,
+    "ssim": 0.9071422538757324,
+    "Identity": 0.981265625,
+    "JPEG-50": 0.97796875,
+    "JPEG-30": 0.96721875,
+    "Blur s=2": 0.9895625,
+    "Combined": 0.983171875
+   }
+  ],
+  "adaptive": [
+   {
+    "alpha": 0.5,
+    "psnr": 39.0738798828125,
+    "ssim": 0.9898106575012207,
+    "Identity": 0.934765625,
+    "JPEG-50": 0.758671875,
+    "JPEG-30": 0.652625,
+    "Blur s=2": 0.87909375,
+    "Combined": 0.80365625
+   },
+   {
+    "alpha": 0.75,
+    "psnr": 35.58574768066406,
+    "ssim": 0.9801928977966309,
+    "Identity": 0.999390625,
+    "JPEG-50": 0.93684375,
+    "JPEG-30": 0.8339375,
+    "Blur s=2": 0.9898125,
+    "Combined": 0.9648125
+   },
+   {
+    "alpha": 1.0,
+    "psnr": 33.10287963867187,
+    "ssim": 0.9683576278686523,
+    "Identity": 1.0,
+    "JPEG-50": 0.9944375,
+    "JPEG-30": 0.946046875,
+    "Blur s=2": 0.999953125,
+    "Combined": 0.998359375
+   },
+   {
+    "alpha": 1.25,
+    "psnr": 31.17624255371094,
+    "ssim": 0.9548036918640137,
+    "Identity": 0.999953125,
+    "JPEG-50": 0.99821875,
+    "JPEG-30": 0.978578125,
+    "Blur s=2": 0.99996875,
+    "Combined": 0.999703125
+   },
+   {
+    "alpha": 1.5,
+    "psnr": 29.602573486328126,
+    "ssim": 0.9399634475708007,
+    "Identity": 0.99934375,
+    "JPEG-50": 0.9958125,
+    "JPEG-30": 0.9815,
+    "Blur s=2": 0.999625,
+    "Combined": 0.99846875
+   },
+   {
+    "alpha": 2.0,
+    "psnr": 27.12448278808594,
+    "ssim": 0.9077953681945801,
+    "Identity": 0.988859375,
+    "JPEG-50": 0.9803125,
+    "JPEG-30": 0.967703125,
+    "Blur s=2": 0.99421875,
+    "Combined": 0.98659375
+   }
+  ]
+ },
+ "capacity": {
+  "16": {
+   "psnr": 33.26163317871094,
+   "Identity": 1.0,
+   "JPEG-50": 0.99921875,
+   "Noise s=0.08": 0.99990625,
+   "Blur s=2": 0.99996875,
+   "Crop 50%": 0.947,
+   "Combined": 0.99996875
+  },
+  "32": {
+   "psnr": 33.26152600097656,
+   "Identity": 1.0,
+   "JPEG-50": 0.991421875,
+   "Noise s=0.08": 0.995578125,
+   "Blur s=2": 1.0,
+   "Crop 50%": 0.915140625,
+   "Combined": 0.998421875
+  },
+  "64": {
+   "psnr": 33.24219274902344,
+   "Identity": 0.976984375,
+   "JPEG-50": 0.8368203125,
+   "Noise s=0.08": 0.9105703125,
+   "Blur s=2": 0.934015625,
+   "Crop 50%": 0.738328125,
+   "Combined": 0.8859375
+  }
+ },
+ "removal": {
+  "attack_psnr_vs_original": {
+   "AE regeneration": 43.895965576171875,
+   "Noise 0.05 + AE": 26.24636459350586,
+   "Noise 0.10 + AE": 20.70976448059082,
+   "Noise 0.10 + AE + JPEG-70": 23.015663146972656
+  },
+  "DCT-QIM (classical)": {
+   "AE regeneration": 0.982484375,
+   "Noise 0.05 + AE": 0.979390625,
+   "Noise 0.10 + AE": 0.971171875,
+   "Noise 0.10 + AE + JPEG-70": 0.97209375
+  },
+  "Deep, no noise": {
+   "AE regeneration": 0.99165625,
+   "Noise 0.05 + AE": 0.9791875,
+   "Noise 0.10 + AE": 0.84265625,
+   "Noise 0.10 + AE + JPEG-70": 0.785828125
+  },
+  "Deep, fixed": {
+   "AE regeneration": 0.998421875,
+   "Noise 0.05 + AE": 0.997328125,
+   "Noise 0.10 + AE": 0.973703125,
+   "Noise 0.10 + AE + JPEG-70": 0.96203125
+  },
+  "Deep, linear ramp": {
+   "AE regeneration": 0.9985,
+   "Noise 0.05 + AE": 0.9974375,
+   "Noise 0.10 + AE": 0.971484375,
+   "Noise 0.10 + AE + JPEG-70": 0.955875
+  },
+  "Deep, DAAS (ours)": {
+   "AE regeneration": 0.998046875,
+   "Noise 0.05 + AE": 0.99690625,
+   "Noise 0.10 + AE": 0.959125,
+   "Noise 0.10 + AE + JPEG-70": 0.94659375
+  }
+ },
+ "cross_domain": {
+  "CIFAR-10 (upscaled)": {
+   "DCT-QIM (classical)": {
+    "psnr": 32.0685810546875,
+    "Identity": 1.0,
+    "JPEG-70": 0.9969375,
+    "JPEG-50": 0.999125,
+    "Blur s=1": 0.5028125,
+    "Crop 70%": 0.5028125,
+    "Combined": 0.5238125
+   },
+   "Deep, fixed": {
+    "psnr": 33.4466552734375,
+    "Identity": 1.0,
+    "JPEG-70": 0.9995,
+    "JPEG-50": 0.9950625,
+    "Blur s=1": 1.0,
+    "Crop 70%": 0.9889375,
+    "Combined": 0.9988125
+   },
+   "Deep, linear ramp": {
+    "psnr": 33.635765380859375,
+    "Identity": 1.0,
+    "JPEG-70": 0.999375,
+    "JPEG-50": 0.9915,
+    "Blur s=1": 1.0,
+    "Crop 70%": 0.9846875,
+    "Combined": 0.99825
+   },
+   "Deep, DAAS (ours)": {
+    "psnr": 33.386823486328126,
+    "Identity": 1.0,
+    "JPEG-70": 0.9994375,
+    "JPEG-50": 0.993,
+    "Blur s=1": 1.0,
+    "Crop 70%": 0.996,
+    "Combined": 0.998375
+   }
+  },
+  "SD-Turbo generated": {
+   "DCT-QIM (classical)": {
+    "psnr": 32.86888631184896,
+    "Identity": 1.0,
+    "JPEG-70": 1.0,
+    "JPEG-50": 1.0,
+    "Blur s=1": 0.5104166666666666,
+    "Crop 70%": 0.509765625,
+    "Combined": 0.6588541666666666
+   },
+   "Deep, fixed": {
+    "psnr": 33.48419952392578,
+    "Identity": 1.0,
+    "JPEG-70": 1.0,
+    "JPEG-50": 0.9954427083333334,
+    "Blur s=1": 1.0,
+    "Crop 70%": 0.9934895833333334,
+    "Combined": 0.9993489583333334
+   },
+   "Deep, linear ramp": {
+    "psnr": 33.71392313639323,
+    "Identity": 1.0,
+    "JPEG-70": 0.9986979166666666,
+    "JPEG-50": 0.9934895833333334,
+    "Blur s=1": 1.0,
+    "Crop 70%": 0.9895833333333334,
+    "Combined": 0.998046875
+   },
+   "Deep, DAAS (ours)": {
+    "psnr": 33.46308898925781,
+    "Identity": 1.0,
+    "JPEG-70": 0.9986979166666666,
+    "JPEG-50": 0.9915364583333334,
+    "Blur s=1": 1.0,
+    "Crop 70%": 0.998046875,
+    "Combined": 0.9986979166666666
+   }
+  }
+ },
+ "ecc": {
+  "Deep, fixed": {
+   "Identity": {
+    "bit_acc": 1.0,
+    "word32": 1.0,
+    "payload16": 1.0
+   },
+   "JPEG-50": {
+    "bit_acc": 0.9945,
+    "word32": 0.8405,
+    "payload16": 1.0
+   },
+   "JPEG-30": {
+    "bit_acc": 0.94328125,
+    "word32": 0.195,
+    "payload16": 0.9845
+   },
+   "Noise s=0.08": {
+    "bit_acc": 0.99621875,
+    "word32": 0.889,
+    "payload16": 1.0
+   },
+   "Crop 70%": {
+    "bit_acc": 0.98425,
+    "word32": 0.6375,
+    "payload16": 0.9995
+   },
+   "Crop 50%": {
+    "bit_acc": 0.908765625,
+    "word32": 0.0555,
+    "payload16": 0.916
+   },
+   "Combined": {
+    "bit_acc": 0.998875,
+    "word32": 0.965,
+    "payload16": 1.0
+   },
+   "JPEG-20": {
+    "bit_acc": 0.825,
+    "word32": 0.0085,
+    "payload16": 0.5155
+   },
+   "Crop 40%": {
+    "bit_acc": 0.81690625,
+    "word32": 0.0035,
+    "payload16": 0.4405
+   },
+   "Crop 70% + JPEG-50": {
+    "bit_acc": 0.91728125,
+    "word32": 0.0825,
+    "payload16": 0.953
+   }
+  },
+  "Deep, linear ramp": {
+   "Identity": {
+    "bit_acc": 1.0,
+    "word32": 1.0,
+    "payload16": 1.0
+   },
+   "JPEG-50": {
+    "bit_acc": 0.991734375,
+    "word32": 0.7715,
+    "payload16": 1.0
+   },
+   "JPEG-30": {
+    "bit_acc": 0.92328125,
+    "word32": 0.107,
+    "payload16": 0.9435
+   },
+   "Noise s=0.08": {
+    "bit_acc": 0.99521875,
+    "word32": 0.862,
+    "payload16": 1.0
+   },
+   "Crop 70%": {
+    "bit_acc": 0.982921875,
+    "word32": 0.5975,
+    "payload16": 1.0
+   },
+   "Crop 50%": {
+    "bit_acc": 0.91715625,
+    "word32": 0.074,
+    "payload16": 0.9465
+   },
+   "Combined": {
+    "bit_acc": 0.9985625,
+    "word32": 0.9575,
+    "payload16": 1.0
+   },
+   "JPEG-20": {
+    "bit_acc": 0.790875,
+    "word32": 0.0025,
+    "payload16": 0.3625
+   },
+   "Crop 40%": {
+    "bit_acc": 0.82340625,
+    "word32": 0.0015,
+    "payload16": 0.455
+   },
+   "Crop 70% + JPEG-50": {
+    "bit_acc": 0.913390625,
+    "word32": 0.0685,
+    "payload16": 0.938
+   }
+  },
+  "Deep, DAAS (ours)": {
+   "Identity": {
+    "bit_acc": 1.0,
+    "word32": 1.0,
+    "payload16": 1.0
+   },
+   "JPEG-50": {
+    "bit_acc": 0.993640625,
+    "word32": 0.8125,
+    "payload16": 1.0
+   },
+   "JPEG-30": {
+    "bit_acc": 0.94596875,
+    "word32": 0.1875,
+    "payload16": 0.994
+   },
+   "Noise s=0.08": {
+    "bit_acc": 0.991921875,
+    "word32": 0.78,
+    "payload16": 1.0
+   },
+   "Crop 70%": {
+    "bit_acc": 0.99309375,
+    "word32": 0.8115,
+    "payload16": 1.0
+   },
+   "Crop 50%": {
+    "bit_acc": 0.946265625,
+    "word32": 0.205,
+    "payload16": 0.99
+   },
+   "Combined": {
+    "bit_acc": 0.99815625,
+    "word32": 0.944,
+    "payload16": 1.0
+   },
+   "JPEG-20": {
+    "bit_acc": 0.83846875,
+    "word32": 0.007,
+    "payload16": 0.582
+   },
+   "Crop 40%": {
+    "bit_acc": 0.858875,
+    "word32": 0.0135,
+    "payload16": 0.6965
+   },
+   "Crop 70% + JPEG-50": {
+    "bit_acc": 0.932953125,
+    "word32": 0.131,
+    "payload16": 0.9785
+   }
+  },
+  "16-bit model, no code": {
+   "Identity": {
+    "word16": 1.0
+   },
+   "JPEG-50": {
+    "word16": 0.9895
+   },
+   "JPEG-30": {
+    "word16": 0.707
+   },
+   "Noise s=0.08": {
+    "word16": 0.9975
+   },
+   "Crop 70%": {
+    "word16": 0.907
+   },
+   "Crop 50%": {
+    "word16": 0.511
+   },
+   "Combined": {
+    "word16": 0.9995
+   },
+   "JPEG-20": {
+    "word16": 0.2085
+   },
+   "Crop 40%": {
+    "word16": 0.193
+   },
+   "Crop 70% + JPEG-50": {
+    "word16": 0.4345
+   }
+  }
+ },
+ "coco": {
+  "main": {
+   "DCT-QIM (classical)": {
+    "psnr": 32.84472485351562,
+    "ssim": 0.8847344055175781,
+    "attacks": {
+     "Identity": {
+      "bit_acc": 1.0,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "JPEG-90": {
+      "bit_acc": 0.999,
+      "detect": 0.999,
+      "fp": 0.0,
+      "recall": 0.999,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9994997498744373,
+      "accuracy": 0.9995
+     },
+     "JPEG-70": {
+      "bit_acc": 0.997875,
+      "detect": 0.998,
+      "fp": 0.0,
+      "recall": 0.998,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.998998998998499,
+      "accuracy": 0.999
+     },
+     "JPEG-50": {
+      "bit_acc": 0.99984375,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "JPEG-30": {
+      "bit_acc": 0.99465625,
+      "detect": 0.993,
+      "fp": 0.0,
+      "recall": 0.993,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9964877069739104,
+      "accuracy": 0.9965
+     },
+     "Noise s=0.04": {
+      "bit_acc": 0.997625,
+      "detect": 0.998,
+      "fp": 0.0,
+      "recall": 0.998,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.998998998998499,
+      "accuracy": 0.999
+     },
+     "Noise s=0.08": {
+      "bit_acc": 0.995625,
+      "detect": 0.995,
+      "fp": 0.0,
+      "recall": 0.995,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9974937343353395,
+      "accuracy": 0.9975
+     },
+     "Blur s=1": {
+      "bit_acc": 0.50221875,
+      "detect": 0.0,
+      "fp": 0.0,
+      "recall": 0.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.0,
+      "accuracy": 0.5
+     },
+     "Blur s=2": {
+      "bit_acc": 0.50221875,
+      "detect": 0.0,
+      "fp": 0.0,
+      "recall": 0.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.0,
+      "accuracy": 0.5
+     },
+     "Resize 0.75": {
+      "bit_acc": 0.50828125,
+      "detect": 0.0,
+      "fp": 0.0,
+      "recall": 0.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.0,
+      "accuracy": 0.5
+     },
+     "Resize 0.5": {
+      "bit_acc": 0.50221875,
+      "detect": 0.0,
+      "fp": 0.0,
+      "recall": 0.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.0,
+      "accuracy": 0.5
+     },
+     "Crop 70%": {
+      "bit_acc": 0.50234375,
+      "detect": 0.0,
+      "fp": 0.0,
+      "recall": 0.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.0,
+      "accuracy": 0.5
+     },
+     "Crop 50%": {
+      "bit_acc": 0.50221875,
+      "detect": 0.0,
+      "fp": 0.0,
+      "recall": 0.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.0,
+      "accuracy": 0.5
+     },
+     "Dropout 30%": {
+      "bit_acc": 0.99609375,
+      "detect": 0.996,
+      "fp": 0.0,
+      "recall": 0.996,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9979959919834679,
+      "accuracy": 0.998
+     },
+     "Bright x1.3": {
+      "bit_acc": 0.98409375,
+      "detect": 0.968,
+      "fp": 0.0,
+      "recall": 0.968,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9837398373978741,
+      "accuracy": 0.984
+     },
+     "Contrast x0.7": {
+      "bit_acc": 0.9955,
+      "detect": 0.993,
+      "fp": 0.0,
+      "recall": 0.993,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9964877069739104,
+      "accuracy": 0.9965
+     },
+     "Combined": {
+      "bit_acc": 0.5923125,
+      "detect": 0.008,
+      "fp": 0.0,
+      "recall": 0.008,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.015873015873000124,
+      "accuracy": 0.504
+     },
+     "JPEG-20": {
+      "bit_acc": 1.0,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Crop 40%": {
+      "bit_acc": 0.50221875,
+      "detect": 0.0,
+      "fp": 0.0,
+      "recall": 0.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.0,
+      "accuracy": 0.5
+     },
+     "Crop 70% + JPEG-50": {
+      "bit_acc": 0.50225,
+      "detect": 0.0,
+      "fp": 0.0,
+      "recall": 0.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.0,
+      "accuracy": 0.5
+     }
+    },
+    "threshold": 27,
+    "fpr_clean": 0.0
+   },
+   "Deep, no noise": {
+    "psnr": 33.08973510742187,
+    "ssim": 0.966355598449707,
+    "attacks": {
+     "Identity": {
+      "bit_acc": 1.0,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "JPEG-90": {
+      "bit_acc": 0.99953125,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "JPEG-70": {
+      "bit_acc": 0.94075,
+      "detect": 0.977,
+      "fp": 0.0,
+      "recall": 0.977,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9883662114309619,
+      "accuracy": 0.9885
+     },
+     "JPEG-50": {
+      "bit_acc": 0.84578125,
+      "detect": 0.632,
+      "fp": 0.0,
+      "recall": 0.632,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.7745098039210939,
+      "accuracy": 0.816
+     },
+     "JPEG-30": {
+      "bit_acc": 0.71715625,
+      "detect": 0.096,
+      "fp": 0.0,
+      "recall": 0.096,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.17518248175166495,
+      "accuracy": 0.548
+     },
+     "Noise s=0.04": {
+      "bit_acc": 0.99984375,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Noise s=0.08": {
+      "bit_acc": 0.9396875,
+      "detect": 0.973,
+      "fp": 0.0,
+      "recall": 0.973,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.986315255954898,
+      "accuracy": 0.9865
+     },
+     "Blur s=1": {
+      "bit_acc": 1.0,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Blur s=2": {
+      "bit_acc": 0.9966875,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Resize 0.75": {
+      "bit_acc": 1.0,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Resize 0.5": {
+      "bit_acc": 1.0,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Crop 70%": {
+      "bit_acc": 0.6750625,
+      "detect": 0.035,
+      "fp": 0.0,
+      "recall": 0.035,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.06763285024148055,
+      "accuracy": 0.5175
+     },
+     "Crop 50%": {
+      "bit_acc": 0.64309375,
+      "detect": 0.051,
+      "fp": 0.0,
+      "recall": 0.051,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.09705042816356131,
+      "accuracy": 0.5255
+     },
+     "Dropout 30%": {
+      "bit_acc": 0.99003125,
+      "detect": 0.999,
+      "fp": 0.0,
+      "recall": 0.999,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9994997498744373,
+      "accuracy": 0.9995
+     },
+     "Bright x1.3": {
+      "bit_acc": 0.99053125,
+      "detect": 0.985,
+      "fp": 0.0,
+      "recall": 0.985,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9924433249365278,
+      "accuracy": 0.9925
+     },
+     "Contrast x0.7": {
+      "bit_acc": 0.99996875,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Combined": {
+      "bit_acc": 0.9125625,
+      "detect": 0.922,
+      "fp": 0.0,
+      "recall": 0.922,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9594172736727578,
+      "accuracy": 0.961
+     },
+     "JPEG-20": {
+      "bit_acc": 0.62575,
+      "detect": 0.009,
+      "fp": 0.0,
+      "recall": 0.009,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.017839444995026918,
+      "accuracy": 0.5045
+     },
+     "Crop 40%": {
+      "bit_acc": 0.6255,
+      "detect": 0.007,
+      "fp": 0.0,
+      "recall": 0.007,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.013902681231366532,
+      "accuracy": 0.5035
+     },
+     "Crop 70% + JPEG-50": {
+      "bit_acc": 0.600375,
+      "detect": 0.005,
+      "fp": 0.0,
+      "recall": 0.005,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.009950248756209005,
+      "accuracy": 0.5025
+     }
+    },
+    "threshold": 27,
+    "fpr_clean": 0.0
+   },
+   "Deep, fixed": {
+    "psnr": 33.04564990234375,
+    "ssim": 0.9678334503173828,
+    "attacks": {
+     "Identity": {
+      "bit_acc": 1.0,
+      "detect": 1.0,
+      "fp": 1.0,
+      "recall": 1.0,
+      "fpr": 0.001,
+      "precision": 0.999000999000999,
+      "f1": 0.9995002498745625,
+      "accuracy": 0.9995
+     },
+     "JPEG-90": {
+      "bit_acc": 1.0,
+      "detect": 1.0,
+      "fp": 1.0,
+      "recall": 1.0,
+      "fpr": 0.001,
+      "precision": 0.999000999000999,
+      "f1": 0.9995002498745625,
+      "accuracy": 0.9995
+     },
+     "JPEG-70": {
+      "bit_acc": 0.99984375,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "JPEG-50": {
+      "bit_acc": 0.9943125,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "JPEG-30": {
+      "bit_acc": 0.94890625,
+      "detect": 0.986,
+      "fp": 1.0,
+      "recall": 0.986,
+      "fpr": 0.001,
+      "precision": 0.9989868287740629,
+      "f1": 0.992450931051337,
+      "accuracy": 0.9925
+     },
+     "Noise s=0.04": {
+      "bit_acc": 1.0,
+      "detect": 1.0,
+      "fp": 1.0,
+      "recall": 1.0,
+      "fpr": 0.001,
+      "precision": 0.999000999000999,
+      "f1": 0.9995002498745625,
+      "accuracy": 0.9995
+     },
+     "Noise s=0.08": {
+      "bit_acc": 0.99684375,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Blur s=1": {
+      "bit_acc": 1.0,
+      "detect": 1.0,
+      "fp": 1.0,
+      "recall": 1.0,
+      "fpr": 0.001,
+      "precision": 0.999000999000999,
+      "f1": 0.9995002498745625,
+      "accuracy": 0.9995
+     },
+     "Blur s=2": {
+      "bit_acc": 0.99996875,
+      "detect": 1.0,
+      "fp": 1.0,
+      "recall": 1.0,
+      "fpr": 0.001,
+      "precision": 0.999000999000999,
+      "f1": 0.9995002498745625,
+      "accuracy": 0.9995
+     },
+     "Resize 0.75": {
+      "bit_acc": 1.0,
+      "detect": 1.0,
+      "fp": 1.0,
+      "recall": 1.0,
+      "fpr": 0.001,
+      "precision": 0.999000999000999,
+      "f1": 0.9995002498745625,
+      "accuracy": 0.9995
+     },
+     "Resize 0.5": {
+      "bit_acc": 1.0,
+      "detect": 1.0,
+      "fp": 1.0,
+      "recall": 1.0,
+      "fpr": 0.001,
+      "precision": 0.999000999000999,
+      "f1": 0.9995002498745625,
+      "accuracy": 0.9995
+     },
+     "Crop 70%": {
+      "bit_acc": 0.98940625,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Crop 50%": {
+      "bit_acc": 0.895625,
+      "detect": 0.868,
+      "fp": 0.0,
+      "recall": 0.868,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9293361884363334,
+      "accuracy": 0.934
+     },
+     "Dropout 30%": {
+      "bit_acc": 0.99728125,
+      "detect": 1.0,
+      "fp": 1.0,
+      "recall": 1.0,
+      "fpr": 0.001,
+      "precision": 0.999000999000999,
+      "f1": 0.9995002498745625,
+      "accuracy": 0.9995
+     },
+     "Bright x1.3": {
+      "bit_acc": 0.99853125,
+      "detect": 0.999,
+      "fp": 1.0,
+      "recall": 0.999,
+      "fpr": 0.001,
+      "precision": 0.999,
+      "f1": 0.9989999999995,
+      "accuracy": 0.999
+     },
+     "Contrast x0.7": {
+      "bit_acc": 0.99996875,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Combined": {
+      "bit_acc": 0.99915625,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "JPEG-20": {
+      "bit_acc": 0.8323125,
+      "detect": 0.548,
+      "fp": 0.0,
+      "recall": 0.548,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.7080103359168552,
+      "accuracy": 0.774
+     },
+     "Crop 40%": {
+      "bit_acc": 0.8331875,
+      "detect": 0.558,
+      "fp": 0.0,
+      "recall": 0.558,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.7163029525027494,
+      "accuracy": 0.779
+     },
+     "Crop 70% + JPEG-50": {
+      "bit_acc": 0.92059375,
+      "detect": 0.948,
+      "fp": 0.0,
+      "recall": 0.948,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9733059548249623,
+      "accuracy": 0.974
+     }
+    },
+    "threshold": 27,
+    "fpr_clean": 0.0
+   },
+   "Deep, linear ramp": {
+    "psnr": 33.13283935546875,
+    "ssim": 0.9668476943969726,
+    "attacks": {
+     "Identity": {
+      "bit_acc": 1.0,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "JPEG-90": {
+      "bit_acc": 0.999875,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "JPEG-70": {
+      "bit_acc": 0.99940625,
+      "detect": 0.999,
+      "fp": 0.0,
+      "recall": 0.999,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9994997498744373,
+      "accuracy": 0.9995
+     },
+     "JPEG-50": {
+      "bit_acc": 0.99171875,
+      "detect": 0.999,
+      "fp": 0.0,
+      "recall": 0.999,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9994997498744373,
+      "accuracy": 0.9995
+     },
+     "JPEG-30": {
+      "bit_acc": 0.92684375,
+      "detect": 0.942,
+      "fp": 0.0,
+      "recall": 0.942,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.970133882594763,
+      "accuracy": 0.971
+     },
+     "Noise s=0.04": {
+      "bit_acc": 0.9999375,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Noise s=0.08": {
+      "bit_acc": 0.99546875,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Blur s=1": {
+      "bit_acc": 0.99996875,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Blur s=2": {
+      "bit_acc": 0.99984375,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Resize 0.75": {
+      "bit_acc": 1.0,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Resize 0.5": {
+      "bit_acc": 0.99996875,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Crop 70%": {
+      "bit_acc": 0.98453125,
+      "detect": 0.999,
+      "fp": 0.0,
+      "recall": 0.999,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9994997498744373,
+      "accuracy": 0.9995
+     },
+     "Crop 50%": {
+      "bit_acc": 0.90346875,
+      "detect": 0.9,
+      "fp": 0.0,
+      "recall": 0.9,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.947368421052133,
+      "accuracy": 0.95
+     },
+     "Dropout 30%": {
+      "bit_acc": 0.99796875,
+      "detect": 0.999,
+      "fp": 0.0,
+      "recall": 0.999,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9994997498744373,
+      "accuracy": 0.9995
+     },
+     "Bright x1.3": {
+      "bit_acc": 0.9985,
+      "detect": 0.998,
+      "fp": 0.0,
+      "recall": 0.998,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.998998998998499,
+      "accuracy": 0.999
+     },
+     "Contrast x0.7": {
+      "bit_acc": 0.999875,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Combined": {
+      "bit_acc": 0.9985625,
+      "detect": 0.999,
+      "fp": 0.0,
+      "recall": 0.999,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9994997498744373,
+      "accuracy": 0.9995
+     },
+     "JPEG-20": {
+      "bit_acc": 0.79846875,
+      "detect": 0.387,
+      "fp": 0.0,
+      "recall": 0.387,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.558038932948408,
+      "accuracy": 0.6935
+     },
+     "Crop 40%": {
+      "bit_acc": 0.83184375,
+      "detect": 0.553,
+      "fp": 0.0,
+      "recall": 0.553,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.7121699935603915,
+      "accuracy": 0.7765
+     },
+     "Crop 70% + JPEG-50": {
+      "bit_acc": 0.911875,
+      "detect": 0.926,
+      "fp": 0.0,
+      "recall": 0.926,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9615784008302379,
+      "accuracy": 0.963
+     }
+    },
+    "threshold": 27,
+    "fpr_clean": 0.0
+   },
+   "Deep, DAAS (ours)": {
+    "psnr": 32.9420859375,
+    "ssim": 0.9668134155273438,
+    "attacks": {
+     "Identity": {
+      "bit_acc": 1.0,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "JPEG-90": {
+      "bit_acc": 1.0,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "JPEG-70": {
+      "bit_acc": 0.99934375,
+      "detect": 1.0,
+      "fp": 1.0,
+      "recall": 1.0,
+      "fpr": 0.001,
+      "precision": 0.999000999000999,
+      "f1": 0.9995002498745625,
+      "accuracy": 0.9995
+     },
+     "JPEG-50": {
+      "bit_acc": 0.99375,
+      "detect": 1.0,
+      "fp": 1.0,
+      "recall": 1.0,
+      "fpr": 0.001,
+      "precision": 0.999000999000999,
+      "f1": 0.9995002498745625,
+      "accuracy": 0.9995
+     },
+     "JPEG-30": {
+      "bit_acc": 0.949125,
+      "detect": 0.991,
+      "fp": 0.0,
+      "recall": 0.991,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9954796584625838,
+      "accuracy": 0.9955
+     },
+     "Noise s=0.04": {
+      "bit_acc": 1.0,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Noise s=0.08": {
+      "bit_acc": 0.99228125,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Blur s=1": {
+      "bit_acc": 1.0,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Blur s=2": {
+      "bit_acc": 0.9999375,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Resize 0.75": {
+      "bit_acc": 1.0,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Resize 0.5": {
+      "bit_acc": 1.0,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Crop 70%": {
+      "bit_acc": 0.99509375,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Crop 50%": {
+      "bit_acc": 0.94159375,
+      "detect": 0.989,
+      "fp": 0.0,
+      "recall": 0.989,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9944695827043768,
+      "accuracy": 0.9945
+     },
+     "Dropout 30%": {
+      "bit_acc": 0.99546875,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Bright x1.3": {
+      "bit_acc": 0.99759375,
+      "detect": 0.996,
+      "fp": 0.0,
+      "recall": 0.996,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9979959919834679,
+      "accuracy": 0.998
+     },
+     "Contrast x0.7": {
+      "bit_acc": 1.0,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "Combined": {
+      "bit_acc": 0.99803125,
+      "detect": 1.0,
+      "fp": 0.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9999999999995,
+      "accuracy": 1.0
+     },
+     "JPEG-20": {
+      "bit_acc": 0.8440625,
+      "detect": 0.605,
+      "fp": 0.0,
+      "recall": 0.605,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.753894080996415,
+      "accuracy": 0.8025
+     },
+     "Crop 40%": {
+      "bit_acc": 0.86778125,
+      "detect": 0.737,
+      "fp": 0.0,
+      "recall": 0.737,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.8485895221641631,
+      "accuracy": 0.8685
+     },
+     "Crop 70% + JPEG-50": {
+      "bit_acc": 0.93390625,
+      "detect": 0.974,
+      "fp": 0.0,
+      "recall": 0.974,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9868287740623166,
+      "accuracy": 0.987
+     }
+    },
+    "threshold": 27,
+    "fpr_clean": 0.0
+   }
+  },
+  "ecc": {
+   "Deep, linear ramp": {
+    "Identity": {
+     "bit_acc": 0.99996875,
+     "word32": 0.999,
+     "payload16": 1.0
+    },
+    "JPEG-50": {
+     "bit_acc": 0.99278125,
+     "word32": 0.805,
+     "payload16": 0.999
+    },
+    "JPEG-30": {
+     "bit_acc": 0.93059375,
+     "word32": 0.15,
+     "payload16": 0.948
+    },
+    "Noise s=0.08": {
+     "bit_acc": 0.99603125,
+     "word32": 0.892,
+     "payload16": 1.0
+    },
+    "Crop 70%": {
+     "bit_acc": 0.9794375,
+     "word32": 0.556,
+     "payload16": 0.999
+    },
+    "Crop 50%": {
+     "bit_acc": 0.920625,
+     "word32": 0.083,
+     "payload16": 0.948
+    },
+    "Combined": {
+     "bit_acc": 0.99865625,
+     "word32": 0.966,
+     "payload16": 0.999
+    },
+    "JPEG-20": {
+     "bit_acc": 0.7970625,
+     "word32": 0.004,
+     "payload16": 0.398
+    },
+    "Crop 40%": {
+     "bit_acc": 0.81221875,
+     "word32": 0.001,
+     "payload16": 0.372
+    },
+    "Crop 70% + JPEG-50": {
+     "bit_acc": 0.9118125,
+     "word32": 0.071,
+     "payload16": 0.942
+    }
+   },
+   "Deep, DAAS (ours)": {
+    "Identity": {
+     "bit_acc": 1.0,
+     "word32": 1.0,
+     "payload16": 1.0
+    },
+    "JPEG-50": {
+     "bit_acc": 0.994375,
+     "word32": 0.832,
+     "payload16": 1.0
+    },
+    "JPEG-30": {
+     "bit_acc": 0.94903125,
+     "word32": 0.214,
+     "payload16": 0.996
+    },
+    "Noise s=0.08": {
+     "bit_acc": 0.993125,
+     "word32": 0.805,
+     "payload16": 1.0
+    },
+    "Crop 70%": {
+     "bit_acc": 0.9936875,
+     "word32": 0.825,
+     "payload16": 1.0
+    },
+    "Crop 50%": {
+     "bit_acc": 0.94778125,
+     "word32": 0.197,
+     "payload16": 0.995
+    },
+    "Combined": {
+     "bit_acc": 0.9986875,
+     "word32": 0.958,
+     "payload16": 1.0
+    },
+    "JPEG-20": {
+     "bit_acc": 0.84365625,
+     "word32": 0.012,
+     "payload16": 0.614
+    },
+    "Crop 40%": {
+     "bit_acc": 0.85434375,
+     "word32": 0.012,
+     "payload16": 0.673
+    },
+    "Crop 70% + JPEG-50": {
+     "bit_acc": 0.9325,
+     "word32": 0.112,
+     "payload16": 0.982
+    }
+   }
+  }
+ }
+}

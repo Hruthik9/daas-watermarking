@@ -1,0 +1,14 @@
+# Core (demo + inference)
+torch>=2.1
+numpy
+pillow
+gradio>=4.0
+
+# Training / evaluation notebook
+torchvision
+matplotlib
+
+# Optional: cross-domain test on AI-generated images (SD-Turbo)
+# diffusers
+# transformers
+# accelerate

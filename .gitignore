@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Datasets and caches downloaded by the notebook
+imagenette2-320/
+imagenette2-320.tgz
+val2017/
+val2017.zip
+cifar/
+data_cache_*.npz
+
+# Training outputs (re-created by the notebook); keep the released model in models/
+results_run/
+partial_*.pt
+model_*.pt
+results.zip
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+flagged/
+.gradio/
