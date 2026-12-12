@@ -7,7 +7,7 @@ one) came from.
 
 PyTorch · U-Net encoder · CNN decoder · Lagrangian PSNR constraint · Reed–Muller error-correcting code · Gradio demo
 
-**[Read the paper (PDF)](paper/DAAS_Watermarking_Paper.pdf)** · **[Try the demo](#interactive-demo)** · **[Training notebook](notebooks/watermark_project.ipynb)**
+**[Live demo (runs in your browser)](https://hruthik9.github.io/daas-watermarking/)** · **[Paper (PDF)](paper/DAAS_Watermarking_Paper.pdf)** · **[Training notebook](notebooks/watermark_project.ipynb)**
 
 ![Demo: embedding a watermark](figures/demo_embed.png)
 
@@ -83,7 +83,10 @@ Full tables (bit accuracy, precision, recall, F1, false-positive rate, COCO) are
 
 ## Interactive demo
 
-A Gradio app with three tabs:
+**Live:** [hruthik9.github.io/daas-watermarking](https://hruthik9.github.io/daas-watermarking/). The model is exported to
+ONNX and runs entirely in your browser with ONNX Runtime Web, so no server is needed and images never leave your device.
+
+Three tabs:
 
 1. **Embed:** upload an image, choose a 16-bit ID (0–65535) and a strength, and download the watermarked PNG.
 2. **Attack & read:** apply JPEG, cropping, resizing, blur, noise, brightness or a combined attack, then decode the ID.
@@ -92,18 +95,22 @@ A Gradio app with three tabs:
 
 ![Demo: attack and read](figures/demo_attack.png)
 
+The demos work on 512×512 images. The model was trained at 128×128, so the watermark is computed at 128×128 and the
+(smooth) residual is upsampled onto the full image; decoding downsamples by the same factor. Tested on held-out photos in
+the browser at the default strength (0.8, about 35 dB): the ID is recovered after JPEG-30, JPEG-20, resizing, blur, noise,
+brightness and the combined attack in 100% of cases, and after a 50% crop in about 95%. Blind detection separates
+watermarked images (scores ≥ 0.82 even after the combined attack) from clean photos (≤ 0.63) with a threshold of 0.72.
+
+**Run the same demo locally with Python (Gradio):**
+
 ```bash
 pip install -r requirements.txt
 python demo/app.py          # then open http://127.0.0.1:7860
 ```
 
-The demo works on 512×512 images. The model was trained at 128×128, so the demo computes the watermark at 128×128
-and upsamples the (smooth) residual onto the full image, and decodes after downsampling by the same factor. On
-held-out photos at the default strength (0.7, about 36 dB) this recovers the ID after JPEG-30, JPEG-20, noise and the
-combined attack in 100% of cases, and after a 50% crop in 98%.
-
-**Deploy for free on Hugging Face Spaces:** create a new Space with the *Gradio* SDK, then upload `demo/app.py` (as
-`app.py` at the Space root), the `src/` folder, the `models/` folder and `requirements.txt`.
+**Host the browser demo yourself:** the `docs/` folder is a static site. In the GitHub repository settings, open
+*Pages*, choose *Deploy from a branch*, branch `main`, folder `/docs`. To regenerate the ONNX files after retraining,
+run `python src/export_onnx.py` (requires `onnx`, `onnxscript`, `onnxruntime`).
 
 ---
 
@@ -139,9 +146,13 @@ daas-watermarking/
 │   └── watermark_project.ipynb          # training + evaluation (all experiments)
 ├── src/
 │   ├── train_and_evaluate.py            # same as the notebook, as a script
-│   └── wm_core.py                       # inference: model, attacks, RM(2,5) code, detection
+│   ├── wm_core.py                       # inference: model, attacks, RM(2,5) code, detection
+│   └── export_onnx.py                   # export the model to ONNX for docs/
+├── docs/                                # in-browser demo (GitHub Pages): index.html, app.js,
+│   ├── models/                          #   encoder.onnx + decoder.onnx
+│   └── ort/                             #   ONNX Runtime Web (MIT, Microsoft)
 ├── demo/
-│   └── app.py                           # Gradio demo
+│   └── app.py                           # Gradio demo (local Python version)
 ├── models/
 │   └── daas_32bit.pt                    # trained DAAS model (9.7 MB)
 ├── results/                             # results.json, training history, tables (.md)
@@ -175,6 +186,7 @@ print(W.detect(dec, attacked))                                # blind detection:
 - Results come from one training seed per model, and the only published-method baseline re-implemented is a
   HiDDeN-style fixed-attack model.
 - DAAS changes both the attack sampling and the JPEG/crop range, so the paper does not separate the two effects.
+- The browser demo uses the browser's own image resizing, so its numbers differ slightly from the Python version.
 - Diffusion-based regeneration attacks (which can remove many pixel watermarks) were not tested.
 
 ## Author
